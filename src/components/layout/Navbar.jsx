@@ -53,7 +53,7 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 className="editorial-btn-vermilion editorial-nav-resume"
               >
-                <span>Resume PDF</span>
+                <span>Resume</span>
                 <i className="bi bi-arrow-up-right" aria-hidden="true" />
               </a>
             )}
@@ -93,7 +93,7 @@ export default function Navbar() {
                   rel="noopener noreferrer"
                   className="editorial-btn-vermilion align-self-start"
                 >
-                  <span>Resume PDF</span>
+                  <span>Resume</span>
                   <i className="bi bi-arrow-up-right" aria-hidden="true" />
                 </a>
               )}

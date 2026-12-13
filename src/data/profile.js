@@ -36,9 +36,9 @@ export const profile = {
   linkedinUrl: 'https://www.linkedin.com/in/savdas-modhvadiya',
   contactFormEndpoint: null, // Optional verified form endpoint (e.g. Formspree) — never fakes a submission when null.
 
-  // Resume configuration — place verified PDF at /public/resume.pdf and set resumeAvailable: true
-  resumeAvailable: false,
-  resumePath: '/resume.pdf',
+  // Resume configuration — verified PDF stored at /public/Savdas_DA.pdf
+  resumeAvailable: true,
+  resumePath: '/Savdas_DA.pdf',
 
   // Verified certifications (keep empty until verified certificates are added)
   certifications: []
