@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { profile } from '../../data/profile';
 
 export default function Footer() {
@@ -18,9 +17,6 @@ export default function Footer() {
           </div>
 
           <div className="col-lg-5 d-flex flex-wrap align-items-center justify-content-lg-end gap-4">
-            <Link to="/contact" className="contact-cta-link">
-              Contact <i className="bi bi-arrow-up-right" aria-hidden="true" />
-            </Link>
             <a
               href={profile.githubProfileUrl}
               target="_blank"
