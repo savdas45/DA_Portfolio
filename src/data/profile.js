@@ -32,8 +32,8 @@ export const profile = {
   portfolioRepoName: 'savdasmer-portfolio',
 
   // Configurable contact fields — set verified values when ready; null values are cleanly omitted/flagged without fabrication.
-  email: null, // Example: 'your-verified-email@example.com'
-  linkedinUrl: null, // Example: 'https://www.linkedin.com/in/your-handle'
+  email: 'savdasmer@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/savdas-modhvadiya',
   contactFormEndpoint: null, // Optional verified form endpoint (e.g. Formspree) — never fakes a submission when null.
 
   // Resume configuration — place verified PDF at /public/resume.pdf and set resumeAvailable: true

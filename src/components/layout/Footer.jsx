@@ -41,7 +41,7 @@ export default function Footer() {
             )}
             {profile.email && (
               <a href={`mailto:${profile.email}`} className="contact-cta-link">
-                Email
+                {profile.email} <i className="bi bi-arrow-up-right" aria-hidden="true" />
               </a>
             )}
           </div>
