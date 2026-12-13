@@ -11,8 +11,8 @@ export default function Contact() {
 
       <div className="editorial-wrap">
         <div className="contact-editorial-grid">
-          {/* Left Expressive Heading */}
-          <div>
+          {/* Left Expressive Heading, Availability & Icon Links */}
+          <div className="contact-lead-col">
             <div className="inner-kicker-row mb-2">
               <span>Contact</span>
               <span className="inner-kicker-line" aria-hidden="true" />
@@ -28,88 +28,67 @@ export default function Contact() {
               <path d="M 4 10 Q 95 2 184 8" fill="none" stroke="#E5B94E" strokeWidth="5" strokeLinecap="round" />
             </svg>
 
-            <p className="mb-0" style={{ maxWidth: '38ch', fontSize: '1.05rem', lineHeight: 1.55 }}>
+            <p className="mb-4" style={{ maxWidth: '46ch', fontSize: '1.06rem', lineHeight: 1.58 }}>
               {profile.availability}
             </p>
-          </div>
 
-          {/* Middle Contact Directory (Configured Links Only) */}
-          <div className="contact-directory-col">
-            {profile.email && (
-              <a href={`mailto:${profile.email}`} className="contact-directory-row contact-dir-link">
-                <div>
-                  <div className="contact-dir-label">Email</div>
-                  <div className="contact-dir-value">{profile.email}</div>
-                </div>
-                <i className="bi bi-arrow-up-right fs-5" style={{ color: '#C84B31' }} aria-hidden="true" />
-              </a>
-            )}
+            {/* Direct Contact Icons + Location */}
+            <div className="contact-actions-bar">
+              <div className="contact-icon-group" role="group" aria-label="Direct contact links">
+                {profile.email && (
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="contact-icon-btn"
+                    aria-label={`Email ${profile.email}`}
+                    title={profile.email}
+                  >
+                    <i className="bi bi-envelope-fill" aria-hidden="true" />
+                  </a>
+                )}
 
-            {profile.linkedinUrl && (
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-directory-row contact-dir-link"
-              >
-                <div>
-                  <div className="contact-dir-label">LinkedIn</div>
-                  <div className="contact-dir-value">
-                    {profile.linkedinUrl.replace(/^https?:\/\/(www\.)?/, '')}
-                  </div>
-                </div>
-                <i className="bi bi-arrow-up-right fs-5" style={{ color: '#C84B31' }} aria-hidden="true" />
-              </a>
-            )}
+                {profile.linkedinUrl && (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-icon-btn"
+                    aria-label="LinkedIn profile"
+                    title="LinkedIn"
+                  >
+                    <i className="bi bi-linkedin" aria-hidden="true" />
+                  </a>
+                )}
 
-            <a
-              href={profile.githubProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-directory-row contact-dir-link"
-            >
-              <div>
-                <div className="contact-dir-label">GitHub</div>
-                <div className="contact-dir-value">github.com/savdas45</div>
+                <a
+                  href={profile.githubProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-icon-btn"
+                  aria-label="GitHub profile"
+                  title="GitHub"
+                >
+                  <i className="bi bi-github" aria-hidden="true" />
+                </a>
               </div>
-              <i className="bi bi-arrow-up-right fs-5" style={{ color: '#C84B31' }} aria-hidden="true" />
-            </a>
 
-            <a
-              href={profile.githubRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-directory-row contact-dir-link"
-            >
-              <div>
-                <div className="contact-dir-label">Analytics Repository</div>
-                <div className="contact-dir-value">savdas45/Data-Analysis</div>
-              </div>
-              <i className="bi bi-arrow-up-right fs-5" style={{ color: '#C84B31' }} aria-hidden="true" />
-            </a>
-
-            <div className="contact-directory-row">
-              <div>
-                <div className="contact-dir-label">Location</div>
-                <div className="contact-dir-value d-flex align-items-center gap-2">
-                  <i className="bi bi-geo-alt-fill" style={{ color: '#C84B31', fontSize: '1.05rem' }} aria-hidden="true" />
-                  <span>{profile.location}</span>
-                </div>
+              <div className="contact-location-tag">
+                <i className="bi bi-geo-alt-fill" style={{ color: '#C84B31' }} aria-hidden="true" />
+                <span>{profile.location}</span>
               </div>
             </div>
           </div>
 
           {/* Right Editorial Data Graphic */}
-          <div className="d-flex justify-content-lg-end" aria-hidden="true">
-            <svg viewBox="0 0 260 250" width="260" height="250" style={{ maxWidth: '100%', height: 'auto' }}>
-              <circle cx="152" cy="96" r="80" fill="#E5B94E" />
-              <rect x="44" y="180" width="32" height="46" fill="#243D30" />
-              <rect x="88" y="156" width="32" height="70" fill="#243D30" />
-              <rect x="132" y="128" width="32" height="98" fill="#243D30" />
-              <rect x="176" y="88" width="32" height="138" fill="#243D30" />
-              <line x1="28" y1="226" x2="226" y2="226" stroke="#282722" strokeWidth="3" />
-              <path d="M 60 156 Q 134 128 198 62" fill="none" stroke="#C84B31" strokeWidth="3.5" />
-              <polygon points="203,57 188,61 197,71" fill="#C84B31" />
+          <div className="contact-visual-col" aria-hidden="true">
+            <svg viewBox="0 0 320 290" width="320" height="290" className="contact-hero-svg">
+              <circle cx="190" cy="112" r="96" fill="#E5B94E" />
+              <rect x="48" y="206" width="38" height="54" fill="#243D30" />
+              <rect x="100" y="176" width="38" height="84" fill="#243D30" />
+              <rect x="152" y="142" width="38" height="118" fill="#243D30" />
+              <rect x="204" y="96" width="38" height="164" fill="#243D30" />
+              <line x1="28" y1="260" x2="274" y2="260" stroke="#282722" strokeWidth="3.5" />
+              <path d="M 66 176 Q 156 144 234 66" fill="none" stroke="#C84B31" strokeWidth="4" />
+              <polygon points="240,60 222,65 233,77" fill="#C84B31" />
             </svg>
           </div>
         </div>
