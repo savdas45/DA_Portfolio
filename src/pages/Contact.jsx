@@ -60,12 +60,12 @@ export default function Contact() {
                 )}
 
                 <a
-                  href={profile.githubProfileUrl}
+                  href={profile.githubRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-icon-btn"
-                  aria-label="GitHub profile"
-                  title="GitHub"
+                  aria-label="Data Analysis GitHub repository"
+                  title="github.com/savdas45/Data-Analysis"
                 >
                   <i className="bi bi-github" aria-hidden="true" />
                 </a>
