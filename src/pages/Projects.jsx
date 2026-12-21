@@ -1,29 +1,46 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import PageMeta from '../components/common/PageMeta';
 import {
+  CATEGORY_QUERY_ALIASES,
   PROJECT_CATEGORIES,
   getCategoryCounts,
+  matchesCategory,
   projects
 } from '../data/projects';
 
 const FILTER_DISPLAY_LABELS = {
   'All Projects': 'All',
+  'Featured Projects': 'Featured',
   Excel: 'Excel',
-  'SQL / MySQL': 'SQL / MySQL',
-  'Python / Pandas': 'Python',
+  SQL: 'SQL',
+  Python: 'Python',
   'Power BI': 'Power BI',
   Tableau: 'Tableau',
-  Databricks: 'Databricks'
+  Databricks: 'Databricks',
+  Statistics: 'Statistics',
+  Automation: 'Automation',
+  'Data Engineering': 'Data Engineering',
+  'Marketing Analytics': 'Marketing Analytics',
+  'Financial Analytics': 'Financial Analytics'
 };
+
+function resolveCategoryParam(rawParam) {
+  if (!rawParam) return 'All Projects';
+  const normalized = CATEGORY_QUERY_ALIASES[rawParam] || rawParam;
+  return PROJECT_CATEGORIES.includes(normalized) ? normalized : 'All Projects';
+}
 
 export default function Projects() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCat = searchParams.get('category');
-  const validInitialCat = PROJECT_CATEGORIES.includes(initialCat) ? initialCat : 'All Projects';
+  const initialCat = resolveCategoryParam(searchParams.get('category'));
 
-  const [selectedCategory, setSelectedCategory] = useState(validInitialCat);
+  const [selectedCategory, setSelectedCategory] = useState(initialCat);
   const counts = useMemo(() => getCategoryCounts(), []);
+
+  useEffect(() => {
+    setSelectedCategory(resolveCategoryParam(searchParams.get('category')));
+  }, [searchParams]);
 
   const handleCategoryChange = (cat) => {
     setSelectedCategory(cat);
@@ -44,11 +61,10 @@ export default function Projects() {
   }, []);
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All Projects') return projects;
-    return projects.filter((p) => p.category === selectedCategory);
+    return projects.filter((p) => matchesCategory(p, selectedCategory));
   }, [selectedCategory]);
 
-  // Group filtered projects into pairs of 2 (matching the 02 | 03 editorial two-project row layout)
+  // Group filtered projects into pairs of 2 (preserving the 02 | 03 editorial two-project row layout)
   const projectRows = useMemo(() => {
     const rows = [];
     for (let i = 0; i < filteredProjects.length; i += 2) {
@@ -61,7 +77,7 @@ export default function Projects() {
     <div>
       <PageMeta
         title="My Work | SavdasMer — Data Analyst"
-        description="A collection of 10 real data analytics projects by SavdasMer across Excel, SQL/MySQL, Python/Pandas, Power BI, Tableau, and Databricks."
+        description={`A collection of ${projects.length} data analytics projects by SavdasMer across Marketing Analytics, Financial Analytics, Data Engineering, Excel, SQL, Python, Power BI, Tableau, and Databricks.`}
       />
 
       {/* Editorial Work Header */}
@@ -77,7 +93,7 @@ export default function Projects() {
                 My <span className="inner-italic-vermilion">Work.</span>
               </h1>
               <p className="work-hero-lead">
-                A collection of {projects.length} real data analytics projects — from data cleaning and SQL pipelines to exploratory analysis and business dashboards.
+                A collection of {projects.length} data analytics projects — spanning automated API pipelines, SQL cleaning and exploration, statistical analysis, and business intelligence dashboards.
               </p>
             </div>
 
@@ -116,7 +132,7 @@ export default function Projects() {
         </div>
       </section>
 
-      {/* Two-Project Editorial Rows (02 | 03 style across all projects) */}
+      {/* Two-Project Editorial Rows (01 | 02 style across all projects) */}
       <div className="work-pairs-wrap">
         {projectRows.map((row, rowIdx) => {
           const isSingle = row.length === 1;
@@ -137,16 +153,47 @@ export default function Projects() {
 
                         <div className="work-entry-body">
                           <div>
+                            {project.domain && project.domain !== project.category && (
+                              <div className="work-domain-sub">{project.domain}</div>
+                            )}
                             <h2 className="h4 fw-bold mb-2">{project.title}</h2>
-                            <p className="small mb-3" style={{ maxWidth: '52ch' }}>
+                            <p className="small mb-2" style={{ maxWidth: '54ch' }}>
                               {project.shortDescription}
                             </p>
+                            <p className="work-stack-line mb-3">
+                              {project.tools.slice(0, 5).join(' · ')}
+                            </p>
                           </div>
-                          <div>
+
+                          <div className="d-flex flex-wrap align-items-center gap-3">
                             <Link to={`/projects/${project.slug}`} className="inner-view-link">
                               <span>View Project</span>
                               <i className="bi bi-arrow-up-right" aria-hidden="true" />
                             </Link>
+
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="work-secondary-link"
+                              >
+                                <span>GitHub</span>
+                                <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                              </a>
+                            )}
+
+                            {(project.dashboardUrl || project.pdfUrl) && (
+                              <a
+                                href={project.dashboardUrl || project.pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="work-secondary-link"
+                              >
+                                <span>{project.dashboardUrl ? 'Live Dashboard' : 'Report'}</span>
+                                <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                              </a>
+                            )}
                           </div>
                         </div>
                       </article>

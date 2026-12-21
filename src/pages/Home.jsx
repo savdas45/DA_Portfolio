@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageMeta from '../components/common/PageMeta';
 import { profile } from '../data/profile';
-import { getProjectBySlug } from '../data/projects';
+import { getFeaturedProjects, projects } from '../data/projects';
 
 const HERO_COMMUTE_BARS = [
   { label: '0–1 mi', rate: 54.6, peak: false },
@@ -13,16 +13,19 @@ const HERO_COMMUTE_BARS = [
 
 const TOOLS_STRIP = [
   { label: 'Excel', category: 'Excel' },
-  { label: 'SQL', category: 'SQL / MySQL' },
-  { label: 'Python', category: 'Python / Pandas' },
+  { label: 'SQL', category: 'SQL' },
+  { label: 'Python', category: 'Python' },
   { label: 'Power BI', category: 'Power BI' },
   { label: 'Tableau', category: 'Tableau' },
   { label: 'Databricks', category: 'Databricks' }
 ];
 
 export default function Home() {
-  const emissionProject = getProjectBySlug('us-emission-databricks-dashboard');
-  const surveyProject = getProjectBySlug('data-professional-survey-power-bi');
+  const featured = getFeaturedProjects();
+  const featuredRows = [];
+  for (let i = 0; i < featured.length; i += 2) {
+    featuredRows.push(featured.slice(i, i + 2));
+  }
 
   return (
     <div>
@@ -126,89 +129,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected Work (Forest Green) */}
+      {/* Selected Work (Forest Green — Clean 2-Column Editorial Index for Six Featured Projects) */}
       <section className="selected-work-band">
         <div className="editorial-wrap">
           <div className="d-flex flex-wrap align-items-baseline justify-content-between gap-3 mb-4">
             <h2 className="section-display-title mb-0">Selected work.</h2>
             <Link to="/projects" className="selected-all-link">
-              All 10 projects <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              All {projects.length} projects <i className="bi bi-arrow-up-right" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* 01 — Large Featured Project Composition */}
-          {emissionProject && (
-            <article className="featured-lead-spread">
-              <div className="row align-items-center gy-4 gx-lg-5">
-                <div className="col-lg-7">
-                  <div className="featured-screenshot-mat">
-                    <img
-                      src={emissionProject.coverImage}
-                      alt="Databricks United States Emission Breakdown Dashboard"
-                      width="1600"
-                      height="830"
-                    />
-                  </div>
-                </div>
+          <div className="home-selected-list">
+            {featuredRows.map((row, rowIdx) => (
+              <div key={row[0].id} className="home-selected-row">
+                {row.map((project, colIdx) => {
+                  const num = String(rowIdx * 2 + colIdx + 1).padStart(2, '0');
+                  return (
+                    <article key={project.id} className="home-selected-item">
+                      <div className="home-selected-num-col">
+                        <span className="home-selected-num">{num}</span>
+                        <span className="home-selected-cat">{project.category}</span>
+                      </div>
 
-                <div className="col-lg-5">
-                  <div className="project-number-label mb-2">
-                    01 / {emissionProject.category}
-                  </div>
-                  <h3 className="h2 fw-bold mb-3">
-                    {emissionProject.title}
-                  </h3>
-                  <p className="mb-4" style={{ maxWidth: '46ch', opacity: 0.92 }}>
-                    Analyzes U.S. county and state CO2e emissions using a spatial map, per-capita scatter plot, and state percentage rankings across top emitters like Texas (20.63%) and Maricopa County (9.81M mton).
-                  </p>
-                  <Link
-                    to={`/projects/${emissionProject.slug}`}
-                    className="editorial-view-link"
-                  >
-                    <span>View project</span>
-                    <i className="bi bi-arrow-up-right" aria-hidden="true" />
-                  </Link>
-                </div>
+                      <div className="home-selected-body">
+                        <div>
+                          {project.domain && project.domain !== project.category && (
+                            <div className="home-selected-domain">
+                              {project.domain}
+                            </div>
+                          )}
+                          <h3 className="h4 fw-bold mb-2">{project.title}</h3>
+                          <p className="small mb-2" style={{ opacity: 0.9, maxWidth: '52ch' }}>
+                            {project.shortDescription}
+                          </p>
+                          <p className="home-selected-stack mb-3">
+                            {project.tools.slice(0, 5).join(' · ')}
+                          </p>
+                        </div>
+
+                        <div>
+                          <Link
+                            to={`/projects/${project.slug}`}
+                            className="editorial-view-link"
+                          >
+                            <span>View project</span>
+                            <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
-            </article>
-          )}
-
-          {/* 02 — Alternating Editorial Row (Power BI) */}
-          {surveyProject && (
-            <article className="editorial-project-row">
-              <div className="row align-items-center gy-4 gx-lg-5">
-                <div className="col-lg-5 order-2 order-lg-1">
-                  <div className="project-number-label mb-2">
-                    02 / {surveyProject.category}
-                  </div>
-                  <h3 className="h2 fw-bold mb-3">
-                    {surveyProject.title}
-                  </h3>
-                  <p className="mb-4" style={{ maxWidth: '46ch', opacity: 0.92 }}>
-                    Modeled 630 global data professional survey responses in Power BI Desktop comparing average salaries, country distribution, favorite languages, and satisfaction scores.
-                  </p>
-                  <Link
-                    to={`/projects/${surveyProject.slug}`}
-                    className="editorial-view-link"
-                  >
-                    <span>View project</span>
-                    <i className="bi bi-arrow-up-right" aria-hidden="true" />
-                  </Link>
-                </div>
-
-                <div className="col-lg-7 order-1 order-lg-2">
-                  <div className="featured-screenshot-mat">
-                    <img
-                      src={surveyProject.coverImage}
-                      alt="Data Professional Survey Breakdown Power BI Dashboard"
-                      width="1024"
-                      height="624"
-                    />
-                  </div>
-                </div>
-              </div>
-            </article>
-          )}
+            ))}
+          </div>
         </div>
       </section>
 

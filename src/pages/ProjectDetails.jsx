@@ -52,247 +52,101 @@ function CasePrimaryVisual({ project, onEnlarge }) {
     }
   };
 
-  // 1. Real dashboard / notebook / Excel / Power BI / Tableau screenshots
-  if (gallery.length > 0) {
-    const active = gallery[selectedIdx] || gallery[0];
-    const isSmallChart =
-      active.compact || (project.platformType === 'python' && project.slug.includes('ice-cream'));
+  const activeImg = gallery.length > 0 ? gallery[selectedIdx] || gallery[0] : null;
+  const isSmallChart =
+    activeImg &&
+    (activeImg.compact || (project.platformType === 'python' && project.slug.includes('ice-cream')));
 
-    return (
-      <div className="d-flex flex-column gap-3">
-        <div className={`case-visual-mat${isSmallChart ? ' case-visual-mat--contained' : ''}`}>
-          <img
-            src={active.src}
-            alt={active.caption || project.title}
-            width="1600"
-            height="900"
-          />
-        </div>
+  const codeContent = project.sqlScript || project.codeSnippet || project.formulaSnippet;
+  const codeHeading = project.sqlScript
+    ? 'SQL QUERY & PIPELINE SCRIPT'
+    : project.formulaSnippet
+      ? 'EXCEL FORMULA LOGIC'
+      : 'PYTHON ANALYTICS EXCERPT';
 
-        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <span className="small" style={{ color: 'var(--warm-ink-muted)' }}>
-            {active.caption}
-          </span>
-          <button
-            type="button"
-            className="inner-btn-outline"
-            onClick={() => onEnlarge(active)}
-          >
-            <i className="bi bi-arrows-fullscreen" aria-hidden="true" />
-            <span>Enlarge Image</span>
-          </button>
-        </div>
-
-        {gallery.length > 1 && (
-          <div className="d-flex flex-wrap gap-2">
-            {gallery.map((item, idx) => (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setSelectedIdx(idx)}
-                className={`work-filter-btn${idx === selectedIdx ? ' is-active' : ''}`}
-              >
-                {project.platformType === 'excel'
-                  ? idx === 0
-                    ? 'Dashboard'
-                    : 'Pivot Tables'
-                  : `Chart ${idx + 1}`}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  // 2. Excel Bike Buyers verified PivotTable charts
-  if (project.platformType === 'excel' && project.visualData) {
-    const d = project.visualData;
-    return (
-      <div className="case-visual-mat case-visual-mat--dark">
-        <div
-          className="text-center fw-bold mb-3 pb-2"
-          style={{ color: '#E5B94E', borderBottom: '1px solid rgba(243,233,210,0.2)', fontFamily: 'Fraunces, serif', fontSize: '1.15rem' }}
-        >
-          Bike Buyers PivotTable Summary (n = {d.totalCustomers.toLocaleString()})
-        </div>
-
-        <div className="row g-3">
-          <div className="col-md-7">
-            <div className="p-3" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-              <div className="small fw-bold mb-3" style={{ color: '#F3E9D2' }}>
-                Purchase Conversion by Commute Distance
-              </div>
-              <div className="d-flex flex-column gap-2">
-                {d.commuteBreakdown.map((row) => (
-                  <div key={row.label}>
-                    <div className="d-flex justify-content-between small mb-1" style={{ color: '#F3E9D2' }}>
-                      <span>{row.label}</span>
-                      <span>{row.yes} / {row.total} ({row.rate}%)</span>
-                    </div>
-                    <div style={{ height: '10px', backgroundColor: 'rgba(243,233,210,0.14)' }}>
-                      <div
-                        style={{
-                          width: `${row.rate}%`,
-                          height: '100%',
-                          backgroundColor: row.label === '2-5 Miles' ? '#C84B31' : '#E5B94E'
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+  return (
+    <div className="d-flex flex-column gap-4">
+      {/* 1. Real Screenshot / Chart Gallery */}
+      {activeImg && (
+        <div className="d-flex flex-column gap-3">
+          <div className={`case-visual-mat${isSmallChart ? ' case-visual-mat--contained' : ''}`}>
+            <img
+              src={activeImg.src}
+              alt={activeImg.caption || project.title}
+              width="1600"
+              height="900"
+            />
           </div>
 
-          <div className="col-md-5 d-flex flex-column gap-3">
-            <div className="p-3" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-              <div className="small fw-bold mb-2" style={{ color: '#F3E9D2' }}>
-                Buyers by Age Bracket
-              </div>
-              {d.ageBreakdown.map((age) => (
-                <div key={age.label} className="d-flex justify-content-between small py-1" style={{ color: '#D9DCC5' }}>
-                  <span>{age.label}</span>
-                  <span className="fw-bold" style={{ color: '#F3E9D2' }}>{age.yes} ({age.rate}%)</span>
-                </div>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span className="small" style={{ color: 'var(--warm-ink-muted)' }}>
+              {activeImg.caption}
+            </span>
+            <button
+              type="button"
+              className="inner-btn-outline"
+              onClick={() => onEnlarge(activeImg)}
+            >
+              <i className="bi bi-arrows-fullscreen" aria-hidden="true" />
+              <span>Enlarge Image</span>
+            </button>
+          </div>
+
+          {gallery.length > 1 && (
+            <div className="d-flex flex-wrap gap-2">
+              {gallery.map((item, idx) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => setSelectedIdx(idx)}
+                  className={`work-filter-btn${idx === selectedIdx ? ' is-active' : ''}`}
+                >
+                  {project.platformType === 'excel'
+                    ? idx === 0
+                      ? 'Dashboard'
+                      : 'Pivot Tables'
+                    : `Chart ${idx + 1}`}
+                </button>
               ))}
             </div>
-
-            <div className="p-3" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-              <div className="small fw-bold mb-2" style={{ color: '#F3E9D2' }}>
-                Average Income (Buyers vs Non-Buyers)
-              </div>
-              {d.incomeByGender.map((g) => (
-                <div key={g.gender} className="d-flex justify-content-between small py-1" style={{ color: '#D9DCC5' }}>
-                  <span>{g.gender}</span>
-                  <span style={{ color: '#E5B94E' }}>${g.buyerAvg.toLocaleString()} vs ${g.nonBuyerAvg.toLocaleString()}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          )}
         </div>
-      </div>
-    );
-  }
+      )}
 
-  // 3. Power BI Survey verified breakdown
-  if (project.platformType === 'powerbi' && project.visualData) {
-    const d = project.visualData;
-    const maxSal = Math.max(...d.roles.map((r) => r.avgSalaryK));
-    return (
-      <div className="case-visual-mat case-visual-mat--dark">
-        <div
-          className="text-center fw-bold mb-3 pb-2"
-          style={{ color: '#E5B94E', borderBottom: '1px solid rgba(243,233,210,0.2)', fontFamily: 'Fraunces, serif', fontSize: '1.15rem' }}
-        >
-          Data Professional Survey Breakdown (n = {d.totalRespondents})
+      {/* 2. SQL / Python / Excel Code Excerpt */}
+      {codeContent && (
+        <div className="case-code-box">
+          <div className="case-code-head">
+            <span className="font-editorial-condensed fw-bold" style={{ letterSpacing: '0.06em' }}>
+              {codeHeading}
+            </span>
+            <button
+              type="button"
+              className="inner-btn-mustard"
+              style={{ minHeight: '36px', padding: '0.3rem 0.75rem', fontSize: '0.82rem' }}
+              onClick={() => handleCopy(codeContent)}
+            >
+              <i className={`bi ${copied ? 'bi-check2' : 'bi-clipboard'}`} aria-hidden="true" />
+              <span>{copied ? 'Copied' : 'Copy Code'}</span>
+            </button>
+          </div>
+          <pre className="case-code-pre">
+            <code>{codeContent}</code>
+          </pre>
         </div>
+      )}
 
-        <div className="row g-3 mb-3">
-          <div className="col-6 col-sm-3">
-            <div className="p-2 text-center" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-              <div style={{ fontSize: '0.72rem', color: '#D9DCC5' }}>SURVEYS</div>
-              <div className="h4 fw-bold mb-0">{d.totalRespondents}</div>
+      {/* 3. Verified Data / Pipeline Output Table */}
+      {project.tablePreview && (
+        <div>
+          {project.tablePreview.caption && (
+            <div
+              className="font-editorial-condensed fw-bold mb-2 text-uppercase"
+              style={{ letterSpacing: '0.05em', fontSize: '0.9rem', color: 'var(--warm-ink)' }}
+            >
+              {project.tablePreview.caption}
             </div>
-          </div>
-          <div className="col-6 col-sm-3">
-            <div className="p-2 text-center" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-              <div style={{ fontSize: '0.72rem', color: '#D9DCC5' }}>AVG AGE</div>
-              <div className="h4 fw-bold mb-0">{d.avgAge}</div>
-            </div>
-          </div>
-          <div className="col-6 col-sm-3">
-            <div className="p-2 text-center" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-              <div style={{ fontSize: '0.72rem', color: '#D9DCC5' }}>SALARY SCORE</div>
-              <div className="h4 fw-bold mb-0">{d.avgHappinessSalary}/10</div>
-            </div>
-          </div>
-          <div className="col-6 col-sm-3">
-            <div className="p-2 text-center" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-              <div style={{ fontSize: '0.72rem', color: '#D9DCC5' }}>WORK/LIFE</div>
-              <div className="h4 fw-bold mb-0" style={{ color: '#E5B94E' }}>{d.avgHappinessWorkLife}/10</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="p-3" style={{ border: '1px solid rgba(243,233,210,0.2)' }}>
-          <div className="small fw-bold mb-2" style={{ color: '#F3E9D2' }}>
-            Average Midpoint Salary by Role (USD)
-          </div>
-          {d.roles.map((r) => (
-            <div key={r.role} className="mb-2">
-              <div className="d-flex justify-content-between small" style={{ color: '#D9DCC5' }}>
-                <span>{r.role} ({r.count})</span>
-                <span style={{ color: '#F3E9D2' }}>${r.avgSalaryK.toFixed(1)}K</span>
-              </div>
-              <div style={{ height: '8px', backgroundColor: 'rgba(243,233,210,0.14)' }}>
-                <div
-                  style={{
-                    width: `${(r.avgSalaryK / maxSal) * 100}%`,
-                    height: '100%',
-                    backgroundColor: r.role === 'Data Analyst' ? '#C84B31' : '#E5B94E'
-                  }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  // 4. MySQL SQL script preview
-  if (project.platformType === 'mysql' && project.sqlScript) {
-    return (
-      <div className="case-code-box">
-        <div className="case-code-head">
-          <span className="font-editorial-condensed fw-bold" style={{ letterSpacing: '0.06em' }}>
-            LAYOFFS_PROJECT.SQL
-          </span>
-          <button
-            type="button"
-            className="inner-btn-mustard"
-            style={{ minHeight: '36px', padding: '0.3rem 0.75rem', fontSize: '0.82rem' }}
-            onClick={() => handleCopy(project.sqlScript)}
-          >
-            <i className={`bi ${copied ? 'bi-check2' : 'bi-clipboard'}`} aria-hidden="true" />
-            <span>{copied ? 'Copied' : 'Copy SQL'}</span>
-          </button>
-        </div>
-        <pre className="case-code-pre">
-          <code>{project.sqlScript}</code>
-        </pre>
-      </div>
-    );
-  }
-
-  // 5. Python notebook code + output table
-  if (project.platformType === 'python') {
-    return (
-      <div className="d-flex flex-column gap-3">
-        {project.codeSnippet && (
-          <div className="case-code-box">
-            <div className="case-code-head">
-              <span className="font-editorial-condensed fw-bold" style={{ letterSpacing: '0.06em' }}>
-                PYTHON / PANDAS EXCERPT
-              </span>
-              <button
-                type="button"
-                className="inner-btn-mustard"
-                style={{ minHeight: '36px', padding: '0.3rem 0.75rem', fontSize: '0.82rem' }}
-                onClick={() => handleCopy(project.codeSnippet)}
-              >
-                <i className={`bi ${copied ? 'bi-check2' : 'bi-clipboard'}`} aria-hidden="true" />
-                <span>{copied ? 'Copied' : 'Copy Code'}</span>
-              </button>
-            </div>
-            <pre className="case-code-pre">
-              <code>{project.codeSnippet}</code>
-            </pre>
-          </div>
-        )}
-
-        {project.tablePreview && (
+          )}
           <div className="case-table-wrap">
             <table className="case-editorial-table">
               <thead>
@@ -313,53 +167,44 @@ function CasePrimaryVisual({ project, onEnlarge }) {
               </tbody>
             </table>
           </div>
-        )}
-      </div>
-    );
-  }
-
-  // 6. Tableau workbook worksheet & calculated field matrix
-  if (project.platformType === 'tableau' && project.tableauSpec) {
-    return (
-      <div className="d-flex flex-column gap-3">
-        <div className="case-table-wrap">
-          <table className="case-editorial-table">
-            <thead>
-              <tr>
-                <th>Sheet</th>
-                <th>View</th>
-                <th>Mark</th>
-                <th>Encoding</th>
-              </tr>
-            </thead>
-            <tbody>
-              {project.tableauSpec.worksheets.map((ws) => (
-                <tr key={ws.sheet}>
-                  <td>{ws.sheet}</td>
-                  <td className="fw-semibold">{ws.name}</td>
-                  <td>{ws.marks}</td>
-                  <td>{ws.encoding}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
+      )}
 
-        {project.tableauSpec.calculatedFields?.length > 0 && (
-          <div className="case-visual-mat">
-            <div className="font-editorial-condensed fw-bold mb-2">CALCULATED FIELDS</div>
-            {project.tableauSpec.calculatedFields.map((cf) => (
-              <div key={cf.name} className="small py-1 border-top" style={{ borderColor: 'rgba(40,39,34,0.2)' }}>
-                <strong>{cf.name}:</strong> <code>{cf.formula}</code>
-              </div>
-            ))}
+      {/* 4. Tableau Workbook Worksheet Structure */}
+      {project.platformType === 'tableau' && project.tableauSpec && (
+        <div className="d-flex flex-column gap-2">
+          <div
+            className="font-editorial-condensed fw-bold text-uppercase"
+            style={{ letterSpacing: '0.05em', fontSize: '0.9rem', color: 'var(--warm-ink)' }}
+          >
+            Workbook Worksheet Architecture ({project.tableauSpec.datasource})
           </div>
-        )}
-      </div>
-    );
-  }
-
-  return null;
+          <div className="case-table-wrap">
+            <table className="case-editorial-table">
+              <thead>
+                <tr>
+                  <th>Sheet</th>
+                  <th>View</th>
+                  <th>Mark</th>
+                  <th>Encoding</th>
+                </tr>
+              </thead>
+              <tbody>
+                {project.tableauSpec.worksheets.map((ws) => (
+                  <tr key={ws.sheet}>
+                    <td>{ws.sheet}</td>
+                    <td className="fw-semibold">{ws.name}</td>
+                    <td>{ws.marks}</td>
+                    <td>{ws.encoding}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function ProjectDetails() {
@@ -400,9 +245,16 @@ export default function ProjectDetails() {
   }
 
   const projectNum = String(projectIndex + 1).padStart(2, '0');
-  const topFindings = (project.findings || []).slice(0, 3);
+  const findings = project.findings || [];
+  const recommendations = project.recommendations || [];
+  const objectives = project.projectObjectives || [];
+  const aiWorkflow = project.aiWorkflow || [];
+  const limitations = project.limitations || [];
+  const analyticsMeth = project.analyticsMethodology || {};
   const openReportLink = project.dashboardUrl || project.pdfUrl;
-  const downloadResources = (project.resources || []).filter((r) => r.type === 'download' || r.url.includes('/raw/'));
+  const downloadResources = (project.resources || []).filter(
+    (r) => r.type === 'download' || r.url.includes('/raw/')
+  );
 
   return (
     <div className="case-page-band">
@@ -423,10 +275,11 @@ export default function ProjectDetails() {
 
           <div style={{ minWidth: 0 }}>
             <div className="font-editorial-condensed fw-bold" style={{ letterSpacing: '0.08em', fontSize: '0.95rem' }}>
-              {project.category.toUpperCase()} / DATA ANALYSIS
+              {project.category.toUpperCase()}
+              {project.domain && project.domain !== project.category ? ` / ${project.domain.toUpperCase()}` : ' / DATA ANALYSIS'}
             </div>
             <h1 className="case-title">{project.title}</h1>
-            <p className="case-overview-text">{project.shortDescription}</p>
+            <p className="case-overview-text">{project.detailedDescription || project.shortDescription}</p>
           </div>
 
           <div className="d-none d-lg-flex justify-content-end">
@@ -434,35 +287,17 @@ export default function ProjectDetails() {
           </div>
         </header>
 
-        {/* Visual + Key Findings */}
+        {/* Primary Visual + Key Findings & Recommendations */}
         <div className="case-body-grid">
           <div className="case-visual-col">
             <CasePrimaryVisual project={project} onEnlarge={setEnlargedImage} />
-
-            {/* Optional Expandable Technical Notes */}
-            <details className="case-details-toggle">
-              <summary>Data Preparation &amp; Dataset Scope</summary>
-              <div className="pt-3 small">
-                <p className="mb-2">
-                  <strong>Dataset:</strong> {project.datasetInfo.source} ({project.datasetInfo.records})
-                </p>
-                <p className="mb-2">
-                  <strong>Tools:</strong> {project.tools.join(', ')}
-                </p>
-                <ul className="mb-0 ps-3">
-                  {project.dataPreparation.map((step, i) => (
-                    <li key={i} className="mb-1">{step}</li>
-                  ))}
-                </ul>
-              </div>
-            </details>
           </div>
 
           <aside className="case-findings-col">
             <h2 className="h2 fw-bold mb-3">Key Findings</h2>
 
             <div>
-              {topFindings.map((finding, idx) => (
+              {findings.map((finding, idx) => (
                 <div key={idx} className="case-finding-item">
                   <span className="case-finding-badge">
                     {String(idx + 1).padStart(2, '0')}
@@ -473,24 +308,193 @@ export default function ProjectDetails() {
                 </div>
               ))}
             </div>
+
+            {recommendations.length > 0 && (
+              <div className="mt-4 pt-3" style={{ borderTop: '1.5px solid var(--warm-ink)' }}>
+                <h3 className="h4 fw-bold mb-3">Business Recommendations</h3>
+                <ul className="case-clean-list mb-0">
+                  {recommendations.map((rec, idx) => (
+                    <li key={idx}>{rec}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-4 pt-3" style={{ borderTop: '1px solid var(--rule-ink)' }}>
+              <div
+                className="font-editorial-condensed fw-bold mb-2 text-uppercase"
+                style={{ letterSpacing: '0.07em', fontSize: '0.88rem', color: 'var(--warm-ink-muted)' }}
+              >
+                Technology Stack
+              </div>
+              <p className="mb-0 fw-semibold small" style={{ color: 'var(--warm-ink)' }}>
+                {project.tools.join(' · ')}
+              </p>
+            </div>
           </aside>
         </div>
+
+        {/* Structured Analytical Dossier (Problem, Objectives, Dataset, Methodology, AI Workflow & Limitations) */}
+        <section className="case-dossier-band" aria-label="Analytical Methodology and Project Details">
+          <div className="case-dossier-grid">
+            {/* Business Problem & Objectives */}
+            <div className="case-dossier-block">
+              <div className="inner-kicker-row mb-2">
+                <span>Business Context</span>
+                <span className="inner-kicker-line" aria-hidden="true" />
+              </div>
+              <h2 className="h4 fw-bold mb-2">Business Problem &amp; Objectives</h2>
+              <p className="small mb-3" style={{ lineHeight: 1.6 }}>
+                {project.businessProblem}
+              </p>
+              {objectives.length > 0 && (
+                <>
+                  <div className="font-editorial-condensed fw-bold text-uppercase mb-2" style={{ fontSize: '0.85rem', letterSpacing: '0.06em' }}>
+                    Project Objectives
+                  </div>
+                  <ul className="case-clean-list mb-0">
+                    {objectives.map((obj, idx) => (
+                      <li key={idx}>{obj}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+
+            {/* Dataset Info & Attribution */}
+            <div className="case-dossier-block">
+              <div className="inner-kicker-row mb-2">
+                <span>Data Source</span>
+                <span className="inner-kicker-line" aria-hidden="true" />
+              </div>
+              <h2 className="h4 fw-bold mb-3">Dataset Information &amp; Attribution</h2>
+              <dl className="case-meta-dl mb-0">
+                <div>
+                  <dt>Source Files</dt>
+                  <dd>{project.datasetInfo.source}</dd>
+                </div>
+                {project.datasetInfo.attribution && (
+                  <div>
+                    <dt>Attribution</dt>
+                    <dd>{project.datasetInfo.attribution}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Scale</dt>
+                  <dd>{project.datasetInfo.records} · {project.datasetInfo.columns}</dd>
+                </div>
+                <div>
+                  <dt>Time Period</dt>
+                  <dd>{project.datasetInfo.timePeriod}</dd>
+                </div>
+                <div>
+                  <dt>Key Variables</dt>
+                  <dd>{(project.datasetInfo.importantVariables || []).join(', ')}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          {/* Methodology Steps */}
+          <div className="case-methodology-band">
+            <div className="inner-kicker-row mb-2">
+              <span>Methodology</span>
+              <span className="inner-kicker-line" aria-hidden="true" />
+            </div>
+            <h2 className="h4 fw-bold mb-3">Data Collection, Cleaning &amp; Analytical Execution</h2>
+
+            <div className="case-methodology-cols">
+              <div>
+                <div className="case-subhead">Data Collection</div>
+                <p className="small mb-3" style={{ lineHeight: 1.58 }}>
+                  {analyticsMeth.dataCollection || project.datasetInfo.source}
+                </p>
+
+                <div className="case-subhead">Data Cleaning &amp; Transformation</div>
+                <ul className="case-clean-list mb-0">
+                  {(analyticsMeth.dataCleaning || project.dataPreparation || []).map((step, i) => (
+                    <li key={i}>{step}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <div className="case-subhead">Exploratory Data Analysis</div>
+                <ul className="case-clean-list mb-3">
+                  {(analyticsMeth.eda || project.methodology || []).map((step, i) => (
+                    <li key={i}>{step}</li>
+                  ))}
+                </ul>
+
+                {analyticsMeth.statisticalAnalysis && analyticsMeth.statisticalAnalysis.length > 0 && (
+                  <>
+                    <div className="case-subhead">Statistical Analysis</div>
+                    <ul className="case-clean-list mb-0">
+                      {analyticsMeth.statisticalAnalysis.map((stat, i) => (
+                        <li key={i}>{stat}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* AI-Assisted Workflow & Project Limitations */}
+          {(aiWorkflow.length > 0 || limitations.length > 0) && (
+            <div className="case-dossier-grid case-dossier-grid--bottom">
+              {aiWorkflow.length > 0 && (
+                <div className="case-dossier-block">
+                  <div className="inner-kicker-row mb-2">
+                    <span>AI-Assisted Workflow</span>
+                    <span className="inner-kicker-line" aria-hidden="true" />
+                  </div>
+                  <h2 className="h5 fw-bold mb-3">Supporting Productivity Tools</h2>
+                  <ul className="case-clean-list mb-0">
+                    {aiWorkflow.map((item, idx) => (
+                      <li key={idx}>
+                        <strong>{item.tool}</strong> ({item.usageType}): {item.role}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {limitations.length > 0 && (
+                <div className="case-dossier-block">
+                  <div className="inner-kicker-row mb-2">
+                    <span>Scope &amp; Caveats</span>
+                    <span className="inner-kicker-line" aria-hidden="true" />
+                  </div>
+                  <h2 className="h5 fw-bold mb-3">Project Limitations &amp; Dependencies</h2>
+                  <ul className="case-clean-list mb-0">
+                    {limitations.map((lim, idx) => (
+                      <li key={idx}>{lim}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
 
         {/* Project Resources Bar */}
         <div className="case-resources-bar">
           <div className="case-resources-label">Project Resources</div>
 
           <div className="d-flex flex-wrap align-items-center gap-3">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inner-btn-outline"
-            >
-              <i className="bi bi-github" aria-hidden="true" />
-              <span>View on GitHub</span>
-              <i className="bi bi-arrow-up-right" aria-hidden="true" />
-            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inner-btn-outline"
+              >
+                <i className="bi bi-github" aria-hidden="true" />
+                <span>View on GitHub</span>
+                <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              </a>
+            )}
 
             {openReportLink && (
               <a
@@ -505,7 +509,7 @@ export default function ProjectDetails() {
               </a>
             )}
 
-            {downloadResources.slice(0, 1).map((res) => (
+            {downloadResources.map((res) => (
               <a
                 key={res.label}
                 href={res.url}

@@ -22,16 +22,21 @@ export const skillCategories = [
     name: 'SQL and MySQL',
     icon: 'bi-database',
     description: 'Structured staging pipelines, deduplication with window functions, string normalization, and relational self-joins.',
-    projectSlugs: ['global-layoffs-mysql-cleaning'],
+    projectSlugs: [
+      'global-layoffs-mysql-cleaning',
+      'nashville-property-data-quality',
+      'global-covid19-data-exploration',
+      'global-youtube-creator-performance'
+    ],
     skills: [
       'SQL Queries',
       'Staging Tables',
       'Common Table Expressions (CTEs)',
-      'Window Functions (ROW_NUMBER)',
+      'Window Functions (ROW_NUMBER, DENSE_RANK, SUM OVER)',
       'Data Filtering',
       'Self-Joins & Joins',
       'Date Parsing (STR_TO_DATE)',
-      'Schema Modification (ALTER TABLE)',
+      'SQL Views & Schema Modification',
       'Data Extraction & Cleaning',
       'Relational Databases'
     ]
@@ -40,8 +45,13 @@ export const skillCategories = [
     id: 'python-pandas',
     name: 'Python and Pandas',
     icon: 'bi-filetype-py',
-    description: 'Tabular cleaning, exploratory data analysis, HTML table scraping, correlation matrices, and multi-chart plotting.',
+    description: 'Tabular cleaning, automated REST API extraction, exploratory data analysis, statistical correlation testing, Shiny/Plotly dashboards, and web scraping.',
     projectSlugs: [
+      'global-youtube-creator-performance',
+      'automated-crypto-market-intelligence',
+      'movie-industry-revenue-analysis',
+      'us-housing-market-intelligence',
+      'ecommerce-price-monitoring-pipeline',
       'world-population-eda-pandas',
       'customer-call-list-pandas-cleaning',
       'us-largest-companies-web-scraping',
@@ -49,13 +59,13 @@ export const skillCategories = [
     ],
     skills: [
       'Python for Data Analysis',
-      'Pandas DataFrames',
-      'NumPy',
-      'Matplotlib',
-      'Seaborn',
+      'Pandas DataFrames & NumPy',
+      'REST API Extraction & JSON Normalization',
+      'Matplotlib, Seaborn & Plotly',
+      'Statistical Correlation & Regression Analysis',
+      'Python Shiny Interactive Dashboards',
       'Data Cleaning & Regex',
       'Missing Value Handling',
-      'Data Transformation & Grouping',
       'Exploratory Data Analysis (EDA)',
       'Web Scraping (BeautifulSoup & Requests)',
       'CSV & Excel Export'

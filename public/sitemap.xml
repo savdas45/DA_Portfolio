@@ -13,52 +13,72 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://savdasmer-portfolio.vercel.app/skills</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://savdasmer-portfolio.vercel.app/resume</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://savdasmer-portfolio.vercel.app/contact</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://savdasmer-portfolio.vercel.app/projects/bike-sales-excel-analysis</loc>
-    <priority>0.85</priority>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/global-youtube-creator-performance</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/automated-crypto-market-intelligence</loc>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://savdasmer-portfolio.vercel.app/projects/global-layoffs-mysql-cleaning</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/movie-industry-revenue-analysis</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/seattle-airbnb-tableau-dashboard</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/bike-sales-excel-analysis</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/us-housing-market-intelligence</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/ecommerce-price-monitoring-pipeline</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/nashville-property-data-quality</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/global-covid19-data-exploration</loc>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://savdasmer-portfolio.vercel.app/projects/data-professional-survey-power-bi</loc>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://savdasmer-portfolio.vercel.app/projects/sales-transaction-databricks-dashboard</loc>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://savdasmer-portfolio.vercel.app/projects/us-emission-databricks-dashboard</loc>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://savdasmer-portfolio.vercel.app/projects/seattle-airbnb-tableau-dashboard</loc>
-    <priority>0.85</priority>
+    <loc>https://savdasmer-portfolio.vercel.app/projects/sales-transaction-databricks-dashboard</loc>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://savdasmer-portfolio.vercel.app/projects/world-population-eda-pandas</loc>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://savdasmer-portfolio.vercel.app/projects/customer-call-list-pandas-cleaning</loc>
-    <priority>0.8</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://savdasmer-portfolio.vercel.app/projects/us-largest-companies-web-scraping</loc>
-    <priority>0.8</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://savdasmer-portfolio.vercel.app/projects/ice-cream-ratings-matplotlib-visualization</loc>

@@ -421,6 +421,101 @@ a {
   padding-bottom: 0;
 }
 
+/* Home Selected Work: Clean Text-Focused 2-Column Editorial Rows on Forest Green */
+.home-selected-list {
+  border-top: 1px solid var(--rule-paper);
+}
+
+.home-selected-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  padding-block: clamp(1.65rem, 2.8vw, 2.35rem);
+  border-bottom: 1px solid var(--rule-paper);
+}
+
+@media (min-width: 768px) {
+  .home-selected-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .home-selected-row > .home-selected-item:first-child:not(:only-child) {
+    padding-right: clamp(1.75rem, 3vw, 2.75rem);
+    border-right: 1px solid var(--rule-paper);
+  }
+
+  .home-selected-row > .home-selected-item:nth-child(2) {
+    padding-left: clamp(1.75rem, 3vw, 2.75rem);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .home-selected-row > .home-selected-item:first-child:not(:only-child) {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--rule-paper);
+  }
+}
+
+.home-selected-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  min-width: 0;
+  height: 100%;
+}
+
+.home-selected-num-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 74px;
+  flex-shrink: 0;
+}
+
+.home-selected-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(2.15rem, 3vw, 2.85rem);
+  line-height: 0.9;
+  color: var(--golden-mustard);
+}
+
+.home-selected-cat {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-sage);
+  margin-top: 0.35rem;
+}
+
+.home-selected-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+}
+
+.home-selected-domain {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--golden-mustard);
+  margin-bottom: 0.2rem;
+}
+
+.home-selected-stack {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted-sage);
+}
+
 .excel-chart-mat {
   background-color: var(--vintage-paper);
   color: var(--warm-ink);
