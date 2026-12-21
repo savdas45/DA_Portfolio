@@ -156,7 +156,7 @@ category_summary = (
     ],
     coverImage: null,
     screenshotGallery: [],
-    githubUrl: null,
+    githubUrl: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Global_YouTube_Statistics.csv',
     dashboardUrl: null,
     embedUrl: null,
     resources: [
@@ -165,6 +165,12 @@ category_summary = (
         url: '/resources/datasets/Global_YouTube_Statistics.csv',
         type: 'download',
         icon: 'bi-filetype-csv'
+      },
+      {
+        label: 'View Dataset on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Global_YouTube_Statistics.csv',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
@@ -296,7 +302,7 @@ df["timestamp"] = pd.Timestamp.utcnow()`,
     ],
     coverImage: null,
     screenshotGallery: [],
-    githubUrl: null,
+    githubUrl: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Automate_API_Extraction_Crypto_Pipeline.ipynb',
     dashboardUrl: null,
     embedUrl: null,
     resources: [
@@ -305,6 +311,12 @@ df["timestamp"] = pd.Timestamp.utcnow()`,
         url: '/resources/python/crypto_api_pipeline_sanitized.ipynb',
         type: 'download',
         icon: 'bi-journal-code'
+      },
+      {
+        label: 'View Notebook on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Automate_API_Extraction_Crypto_Pipeline.ipynb',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
@@ -467,6 +479,12 @@ ORDER BY dates ASC;`,
         url: 'https://github.com/savdas45/Data-Analysis/blob/main/MySQL/Layoffs_Project.sql',
         type: 'external',
         icon: 'bi-github'
+      },
+      {
+        label: 'View Trend EDA SQL on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/blob/main/MySQL/Layoffs_EDA.sql',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
@@ -581,7 +599,7 @@ sns.heatmap(pearson_corr, annot=True)`,
         caption: 'Boxplot highlighting blockbuster revenue skewness and upper-tail outliers in gross receipts'
       }
     ],
-    githubUrl: null,
+    githubUrl: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Movie_Portfolio_Project.ipynb',
     dashboardUrl: null,
     embedUrl: null,
     resources: [
@@ -590,6 +608,12 @@ sns.heatmap(pearson_corr, annot=True)`,
         url: '/resources/python/movie_industry_analysis.ipynb',
         type: 'download',
         icon: 'bi-journal-code'
+      },
+      {
+        label: 'View Notebook on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Movie_Portfolio_Project.ipynb',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
@@ -942,7 +966,7 @@ def change():
     ],
     coverImage: null,
     screenshotGallery: [],
-    githubUrl: null,
+    githubUrl: 'https://github.com/savdas45/Data-Analysis/tree/main/Python-Pandas/us-housing-app',
     dashboardUrl: null,
     embedUrl: null,
     resources: [
@@ -951,6 +975,12 @@ def change():
         url: '/resources/python/us_housing_app.py',
         type: 'download',
         icon: 'bi-filetype-py'
+      },
+      {
+        label: 'View Shiny App on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/tree/main/Python-Pandas/us-housing-app',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
@@ -1048,7 +1078,7 @@ def change():
     ],
     coverImage: null,
     screenshotGallery: [],
-    githubUrl: null,
+    githubUrl: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Amazon_Web_Scraper_Project.ipynb',
     dashboardUrl: null,
     embedUrl: null,
     resources: [
@@ -1057,6 +1087,12 @@ def change():
         url: '/resources/python/amazon_price_tracker_sanitized.ipynb',
         type: 'download',
         icon: 'bi-journal-code'
+      },
+      {
+        label: 'View Notebook on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/blob/main/Python-Pandas/Amazon_Web_Scraper_Project.ipynb',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
@@ -1183,7 +1219,7 @@ Select * From RowNumCTE Where row_num > 1 Order by PropertyAddress;`,
     ],
     coverImage: null,
     screenshotGallery: [],
-    githubUrl: null,
+    githubUrl: 'https://github.com/savdas45/Data-Analysis/blob/main/MySQL/Nashville_Data_Cleaning.sql',
     dashboardUrl: null,
     embedUrl: null,
     resources: [
@@ -1192,6 +1228,12 @@ Select * From RowNumCTE Where row_num > 1 Order by PropertyAddress;`,
         url: '/resources/mysql/Nashville_Data_Cleaning.sql',
         type: 'download',
         icon: 'bi-filetype-sql'
+      },
+      {
+        label: 'View SQL Script on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/blob/main/MySQL/Nashville_Data_Cleaning.sql',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
@@ -1305,7 +1347,7 @@ order by TotalDeathCount desc;`,
     ],
     coverImage: null,
     screenshotGallery: [],
-    githubUrl: null,
+    githubUrl: 'https://github.com/savdas45/Data-Analysis/blob/main/MySQL/COVID_Data_Exploration.sql',
     dashboardUrl: null,
     embedUrl: null,
     resources: [
@@ -1320,6 +1362,12 @@ order by TotalDeathCount desc;`,
         url: '/resources/mysql/COVID_Tableau_Queries.sql',
         type: 'download',
         icon: 'bi-filetype-sql'
+      },
+      {
+        label: 'View Exploration SQL on GitHub',
+        url: 'https://github.com/savdas45/Data-Analysis/blob/main/MySQL/COVID_Data_Exploration.sql',
+        type: 'external',
+        icon: 'bi-github'
       }
     ]
   },
